@@ -9,4 +9,9 @@
     <external-path
         name="external_files"
         path="Download/" />
+
+    <!-- Cache directory for temporary merged files -->
+    <cache-path
+        name="cache"
+        path="." />
 </paths>

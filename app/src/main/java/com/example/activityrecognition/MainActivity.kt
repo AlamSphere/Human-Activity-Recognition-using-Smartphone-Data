@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.DateRange // Using DateRange as a proxy for Statistics/Chart
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -62,6 +63,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.activityrecognition.ui.screens.HistoryScreen
 import com.example.activityrecognition.ui.screens.SensorDataCollectionScreen
 import com.example.activityrecognition.ui.screens.StatisticsScreen
+import com.example.activityrecognition.ui.screens.AILabScreen
 import com.example.activityrecognition.ui.theme.ActivityRecognitionTheme
 import java.io.File
 import java.io.FileOutputStream
@@ -155,6 +157,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                         }
                         composable("history") { HistoryScreen() }
                         composable("statistics") { StatisticsScreen() }
+                        composable("ai_lab") { AILabScreen() }
                     }
 
                     // Show share dialog if needed
@@ -177,7 +180,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         val items = listOf(
             BottomNavItem("Home", "home", Icons.Default.Home),
             BottomNavItem("History", "history", Icons.Default.List),
-            BottomNavItem("Stats", "statistics", Icons.Default.DateRange)
+            BottomNavItem("Stats", "statistics", Icons.Default.DateRange),
+            BottomNavItem("AI Lab", "ai_lab", Icons.Default.AutoAwesome)
         )
         
         NavigationBar {

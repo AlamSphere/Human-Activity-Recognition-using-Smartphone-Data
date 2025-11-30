@@ -1,7 +1,7 @@
 package com.example.activityrecognition.ui.screens
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -25,6 +25,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.activityrecognition.ui.components.LineChart
+import com.example.activityrecognition.ui.components.TiltVisualizer
+import com.example.activityrecognition.ui.components.GForceMeter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -182,11 +184,21 @@ fun SensorDataCollectionScreen(
 
                 // Timer display
                 if (isRecording) {
+                    val infiniteTransition = rememberInfiniteTransition()
+                    val alpha by infiniteTransition.animateFloat(
+                        initialValue = 1f,
+                        targetValue = 0.2f,
+                        animationSpec = infiniteRepeatable(
+                            animation = tween(1000),
+                            repeatMode = RepeatMode.Reverse
+                        )
+                    )
+
                     Text(
                         text = "Recording: ${formatTime(recordingTimeSeconds)}",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Red,
+                        color = Color.Red.copy(alpha = alpha),
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
 
@@ -240,6 +252,26 @@ fun SensorDataCollectionScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+
+        // Advanced Visualizations Row
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            TiltVisualizer(
+                accX = accData.first,
+                accY = accData.second,
+                accZ = accData.third
+            )
+            
+            GForceMeter(
+                accX = accData.first,
+                accY = accData.second,
+                accZ = accData.third
+            )
         }
 
         // Sensor data visualization
