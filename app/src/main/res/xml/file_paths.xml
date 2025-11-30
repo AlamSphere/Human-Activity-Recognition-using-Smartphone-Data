@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Internal app files -->
+    <external-files-path
+        name="activity_data"
+        path="ActivityData/" />
+
+    <!-- Downloads directory -->
+    <external-path
+        name="external_files"
+        path="Download/" />
+</paths>
